@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Dental Care – Patna</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6b;
+    --sky: #4a90d9;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --white: #ffffff;
+    --off-white: #f8f5f0;
+    --text-muted: #6b7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo .tooth-icon { font-size: 28px; }
+  .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.1rem; font-weight: 700; line-height: 1.2; }
+  .nav-logo-text span { color: var(--gold); display: block; font-size: 0.65rem; font-family: 'DM Sans', sans-serif; letter-spacing: 2px; font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { color: rgba(255,255,255,0.8); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy);
+    padding: 10px 22px; border-radius: 4px;
+    text-decoration: none; font-weight: 600; font-size: 0.85rem;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, #0d2145 50%, #132d5e 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,144,217,0.12) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -100px; left: 30%;
+    width: 400px; height: 400px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); border-radius: 100px; padding: 6px 14px; margin-bottom: 24px; }
+  .hero-badge span { color: var(--gold); font-size: 0.75rem; letter-spacing: 1.5px; font-weight: 500; }
+  .hero h1 { font-family: 'Playfair Display', serif; color: var(--white); font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 8px; }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero-subtitle { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 20px; }
+  .hero-desc { color: rgba(255,255,255,0.65); font-size: 1rem; line-height: 1.7; margin-bottom: 36px; max-width: 460px; }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 30px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-secondary { border: 1px solid rgba(255,255,255,0.3); color: var(--white); padding: 14px 30px; border-radius: 4px; text-decoration: none; font-size: 0.9rem; transition: all 0.2s; }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px;
+    backdrop-filter: blur(10px);
+  }
+  .clinic-photo { width: 100%; border-radius: 12px; height: 240px; object-fit: cover; margin-bottom: 24px; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .info-item { display: flex; gap: 10px; align-items: flex-start; }
+  .info-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+  .info-label { color: var(--gold); font-size: 0.7rem; letter-spacing: 1px; margin-bottom: 2px; }
+  .info-value { color: var(--white); font-size: 0.85rem; line-height: 1.4; }
+
+  /* STATS */
+  .stats {
+    background: var(--navy);
+    padding: 48px 5%;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .stats-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .stat { text-align: center; padding: 0 20px; border-right: 1px solid rgba(255,255,255,0.08); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); font-weight: 700; }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; letter-spacing: 1px; margin-top: 4px; }
+
+  /* SECTION */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag { color: var(--gold); font-size: 0.75rem; letter-spacing: 2.5px; margin-bottom: 12px; font-weight: 500; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.8rem); color: var(--navy); margin-bottom: 16px; line-height: 1.2; }
+  .section-title.light { color: var(--white); }
+  .section-desc { color: var(--text-muted); max-width: 520px; line-height: 1.7; }
+
+  /* SERVICES */
+  .services { background: var(--off-white); }
+  .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 56px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service-card {
+    background: var(--white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: linear-gradient(90deg, var(--gold), var(--sky));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+  }
+  .service-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { font-size: 28px; margin-bottom: 14px; }
+  .service-name { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+
+  /* DOCTOR */
+  .doctor-section { background: var(--navy); }
+  .doctor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .doctor-img-wrap {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+  }
+  .doctor-img-wrap img { width: 100%; display: block; }
+  .doctor-badge-wrap {
+    position: absolute; bottom: 24px; left: 24px; right: 24px;
+    background: rgba(10,22,40,0.9); backdrop-filter: blur(10px);
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 10px;
+    padding: 16px 20px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .doctor-name-tag { color: var(--white); font-weight: 600; font-size: 0.95rem; }
+  .doctor-name-tag span { color: var(--gold); display: block; font-size: 0.75rem; font-weight: 400; margin-top: 2px; }
+  .credentials { display: flex; gap: 8px; }
+  .cred-pill { background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); color: var(--gold); font-size: 0.65rem; padding: 4px 10px; border-radius: 100px; }
+
+  .doctor-info { }
+  .doctor-info .section-tag { color: var(--gold); }
+  .doctor-info .section-title { color: var(--white); }
+  .doctor-info .section-desc { color: rgba(255,255,255,0.6); }
+  .specialties { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .specialty-tag { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); font-size: 0.8rem; padding: 8px 16px; border-radius: 6px; }
+
+  /* CONTACT */
+  .contact-section { background: var(--off-white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-card {
+    background: var(--white); border-radius: 16px; padding: 40px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  }
+  .contact-item { display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-ico { width: 44px; height: 44px; border-radius: 10px; background: rgba(10,22,40,0.05); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .contact-detail { }
+  .contact-label { font-size: 0.7rem; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 4px; }
+  .contact-val { font-weight: 600; color: var(--navy); font-size: 0.95rem; line-height: 1.5; }
+  .contact-val a { color: var(--blue); text-decoration: none; }
+  .contact-val a:hover { color: var(--gold); }
+
+  .map-embed { border-radius: 16px; overflow: hidden; height: 100%; min-height: 380px; border: 1px solid rgba(0,0,0,0.08); }
+  .map-embed iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* CTA BANNER */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--navy) 100%);
+    padding: 70px 5%; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 800px; height: 800px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+  }
+  .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; color: var(--white); margin-bottom: 12px; position: relative; }
+  .cta-banner p { color: rgba(255,255,255,0.6); margin-bottom: 32px; font-size: 1rem; position: relative; }
+  .cta-banner .btn-primary { position: relative; font-size: 1rem; padding: 16px 36px; }
+
+  /* FOOTER */
+  footer {
+    background: #060e1c; padding: 36px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer p { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+  .footer-logo { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1rem; }
+  .footer-logo span { color: var(--gold); }
+
+  /* MOBILE */
+  .hamburger { display: none; background: none; border: none; cursor: pointer; color: white; font-size: 22px; }
+  @media (max-width: 900px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .hero-grid, .doctor-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .info-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .stat { border-right: none; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .map-embed { min-height: 280px; }
+  }
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ANIMATE */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.5s; }
+  .hero-card { animation: fadeUp 0.7s ease 0.4s both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="tooth-icon">🦷</span>
+    <div class="nav-logo-text">
+      Family Dental Care
+      <span>MULTISPECIALITY & AESTHETIC HUB</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#doctor">Our Doctor</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="tel:09620461097" class="nav-cta">📞 Book Appointment</a>
+  <button class="hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span>✦ PATNA'S TRUSTED DENTAL CLINIC</span>
+      </div>
+      <p class="hero-subtitle">MULTISPECIALITY & AESTHETIC HUB</p>
+      <h1>Family<br><em>Dental Care</em></h1>
+      <p class="hero-desc">Comprehensive dental care for your entire family — from routine check-ups to advanced aesthetic treatments. Experience world-class dentistry in the heart of Patna.</p>
+      <div class="hero-actions">
+        <a href="tel:09620461097" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-secondary">View Services</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="/mnt/user-data/uploads/unnamed.webp" alt="Family Dental Care Clinic" class="clinic-photo" onerror="this.style.display='none'">
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-icon">🕐</span>
+          <div>
+            <div class="info-label">CLINIC TIMING</div>
+            <div class="info-value">10:00 AM – 8:00 PM<br><small style="color:rgba(255,255,255,0.4)">All Days</small></div>
+          </div>
+        </div>
+        <div class="info-item">
+          <span class="info-icon">📞</span>
+          <div>
+            <div class="info-label">CONTACT</div>
+            <div class="info-value"><a href="tel:09620461097" style="color:var(--gold-light);text-decoration:none;">096204 61097</a></div>
+          </div>
+        </div>
+        <div class="info-item" style="grid-column:1/-1">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">ADDRESS</div>
+            <div class="info-value">Prithviraj Path, Opp. Giri Apartment,<br>East Lohanipur, Patna – 800001</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">18+</div><div class="stat-label">SERVICES OFFERED</div></div>
+    <div class="stat"><div class="stat-num">2</div><div class="stat-label">SPECIALIST DEGREES</div></div>
+    <div class="stat"><div class="stat-num">10H</div><div class="stat-label">DAILY CLINIC HOURS</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">PATIENT FOCUS</div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <div>
+        <p class="section-tag">✦ WHAT WE OFFER</p>
+        <h2 class="section-title">Comprehensive<br>Dental Services</h2>
+        <p class="section-desc">From routine care to advanced aesthetic procedures — all under one roof.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🦷</div><div class="service-name">Teeth Whitening</div></div>
+      <div class="service-card"><div class="service-icon">🔬</div><div class="service-name">Dental Implants</div></div>
+      <div class="service-card"><div class="service-icon">✨</div><div class="service-name">Veneers & Crowns</div></div>
+      <div class="service-card"><div class="service-icon">🔄</div><div class="service-name">Root Canal Treatment</div></div>
+      <div class="service-card"><div class="service-icon">⚡</div><div class="service-name">Laser Dentistry</div></div>
+      <div class="service-card"><div class="service-icon">🩺</div><div class="service-name">Dental Check-ups</div></div>
+      <div class="service-card"><div class="service-icon">🦴</div><div class="service-name">Oral Surgery</div></div>
+      <div class="service-card"><div class="service-icon">🧒</div><div class="service-name">Paediatric Dentistry</div></div>
+      <div class="service-card"><div class="service-icon">🛡️</div><div class="service-name">Mouth Guards</div></div>
+      <div class="service-card"><div class="service-icon">🏥</div><div class="service-name">Emergency Care</div></div>
+      <div class="service-card"><div class="service-icon">🔗</div><div class="service-name">Dentures & Bridges</div></div>
+      <div class="service-card"><div class="service-icon">💊</div><div class="service-name">Fillings & Sealants</div></div>
+      <div class="service-card"><div class="service-icon">✂️</div><div class="service-name">Extractions</div></div>
+      <div class="service-card"><div class="service-icon">🖇️</div><div class="service-name">Bonding</div></div>
+      <div class="service-card"><div class="service-icon">📅</div><div class="service-name">Online Booking</div></div>
+      <div class="service-card"><div class="service-icon">📷</div><div class="service-name">Dental X-Ray</div></div>
+      <div class="service-card"><div class="service-icon">🫧</div><div class="service-name">Teeth Cleaning</div></div>
+      <div class="service-card"><div class="service-icon">🔵</div><div class="service-name">Teeth Reshaping</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR -->
+<section class="doctor-section" id="doctor">
+  <div class="section-inner">
+    <div class="doctor-grid">
+      <div class="doctor-img-wrap">
+        <img src="/mnt/user-data/uploads/family_care.webp" alt="Dr. Gautam Kumar Tiwari" style="width:100%;display:block;" onerror="this.src=''">
+        <div class="doctor-badge-wrap">
+          <div class="doctor-name-tag">
+            Dr. Gautam Kumar Tiwari
+            <span>CONSERVATIVE DENTISTRY & ENDODONTICS</span>
+          </div>
+          <div class="credentials">
+            <span class="cred-pill">BDS (RGUHS)</span>
+            <span class="cred-pill">MDS (RUHS)</span>
+          </div>
+        </div>
+      </div>
+      <div class="doctor-info">
+        <p class="section-tag">✦ MEET OUR SPECIALIST</p>
+        <h2 class="section-title light">Expert Care You<br>Can Trust</h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.6)">Dr. Gautam Kumar Tiwari brings advanced academic credentials and hands-on expertise in Conservative Dentistry and Endodontics, offering precise, comfortable dental treatments for patients of all ages.</p>
+        <div class="specialties">
+          <span class="specialty-tag">Single Sitting RCT</span>
+          <span class="specialty-tag">Laser Root Canal</span>
+          <span class="specialty-tag">Aesthetic Dentistry</span>
+          <span class="specialty-tag">Endodontics</span>
+          <span class="specialty-tag">Conservative Dentistry</span>
+          <span class="specialty-tag">Family Dental Care</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <p class="section-tag">✦ FIND US</p>
+    <h2 class="section-title">Visit Our Clinic</h2>
+    <p class="section-desc" style="margin-bottom: 48px;">Conveniently located in Lohanipur, Patna. Walk in or call ahead to book your appointment.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="contact-ico">📍</div>
+          <div class="contact-detail">
+            <div class="contact-label">ADDRESS</div>
+            <div class="contact-val">Prithviraj Path, Opp. Giri Apartment,<br>East Lohanipur, Lohanipur,<br>Patna, Bihar – 800001</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📞</div>
+          <div class="contact-detail">
+            <div class="contact-label">PHONE</div>
+            <div class="contact-val"><a href="tel:09620461097">096204 61097</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">🕐</div>
+          <div class="contact-detail">
+            <div class="contact-label">CLINIC HOURS</div>
+            <div class="contact-val">Monday – Sunday<br>10:00 AM to 8:00 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">🦷</div>
+          <div class="contact-detail">
+            <div class="contact-label">SPECIALITY</div>
+            <div class="contact-val">Multispeciality & Aesthetic Dental Hub</div>
+          </div>
+        </div>
+        <a href="tel:09620461097" class="btn-primary" style="display:block;text-align:center;margin-top:28px;">📞 Call to Book Appointment</a>
+      </div>
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3597.3!2d85.1273!3d25.5941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed597549355b65%3A0x365e81b049ffd572!2sFamily+Dental+Care!5e0!3m2!1sen!2sin!4v1"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Family Dental Care Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <h2>Ready for a Healthier Smile?</h2>
+  <p>Call us today or walk in during clinic hours — we're here for your entire family.</p>
+  <a href="tel:09620461097" class="btn-primary">Book Your Appointment →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Family <span>Dental</span> Care</div>
+  <p>© 2025 Family Dental Care, Patna. All rights reserved.</p>
+  <p style="color:rgba(255,255,255,0.3);font-size:0.75rem;">Multispeciality & Aesthetic Hub</p>
+</footer>
+
+</body>
+</html>
